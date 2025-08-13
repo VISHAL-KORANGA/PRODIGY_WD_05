@@ -1,0 +1,144 @@
+.weather-details {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.details-title {
+  text-align: center;
+  font-size: 1.4em;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.details-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.detail-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.detail-card:hover::before {
+  transform: scaleX(1);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.detail-icon {
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.detail-description {
+  color: #666;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+/* Specific styling for different detail types */
+.detail-card:nth-child(1) .detail-icon { color: #3498db; }
+.detail-card:nth-child(2) .detail-icon { color: #2ecc71; }
+.detail-card:nth-child(3) .detail-icon { color: #e74c3c; }
+.detail-card:nth-child(4) .detail-icon { color: #f39c12; }
+.detail-card:nth-child(5) .detail-icon { color: #ff6b6b; }
+.detail-card:nth-child(6) .detail-icon { color: #9b59b6; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .detail-card {
+    padding: 16px;
+  }
+
+  .detail-value {
+    font-size: 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-details {
+    padding: 20px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .details-title {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+}

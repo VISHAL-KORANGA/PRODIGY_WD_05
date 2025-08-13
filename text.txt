@@ -1,0 +1,18 @@
+react-weather-app/
+├── public/
+│   ├── index.html
+│   └── manifest.json
+├── src/
+│   ├── components/
+│   │   ├── WeatherCard.js          # Main weather display
+│   │   ├── SearchBar.js            # Search with autocomplete
+│   │   ├── WeatherDetails.js       # Detailed weather info
+│   │   ├── LoadingSpinner.js       # Loading animation
+│   │   ├── ErrorDisplay.js         # Error handling
+│   │   └── [CSS files for each]
+│   ├── App.js                      # Main application
+│   ├── App.css                     # Global styles
+│   ├── index.js                    # React entry point
+│   └── index.css                   # Base styles
+├── package.json                    # Dependencies
+└── README.md                       # Documentation

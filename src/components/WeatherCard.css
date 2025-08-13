@@ -1,0 +1,258 @@
+.weather-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 400px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.1;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Weather-based backgrounds */
+.weather-card.clear-sky::before {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+.weather-card.cloudy::before {
+  background: linear-gradient(135deg, #87CEEB, #4682B4);
+}
+
+.weather-card.rainy::before {
+  background: linear-gradient(135deg, #4682B4, #2F4F4F);
+}
+
+.weather-card.stormy::before {
+  background: linear-gradient(135deg, #2F4F4F, #000000);
+}
+
+.weather-card.snowy::before {
+  background: linear-gradient(135deg, #E0E0E0, #87CEEB);
+}
+
+.weather-card.misty::before {
+  background: linear-gradient(135deg, #D3D3D3, #A9A9A9);
+}
+
+.weather-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Weather Card Header */
+.weather-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.location {
+  flex: 1;
+}
+
+.city-name {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.country-name {
+  color: #666;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.weather-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.location-btn,
+.unit-toggle {
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1em;
+}
+
+.location-btn:hover,
+.unit-toggle:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Weather Main Section */
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.weather-icon {
+  flex: 0 0 auto;
+}
+
+.weather-img {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.temperature-section {
+  flex: 1;
+  text-align: right;
+}
+
+.current-temp {
+  font-size: 3.5em;
+  font-weight: 300;
+  color: #333;
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.temp-unit {
+  font-size: 0.6em;
+  margin-left: 5px;
+  margin-top: 10px;
+  color: #666;
+}
+
+.feels-like {
+  color: #666;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+/* Weather Description */
+.weather-description {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.condition-name {
+  font-size: 1.3em;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.condition-desc {
+  color: #666;
+  font-size: 0.95em;
+  text-transform: capitalize;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .weather-card {
+    padding: 20px;
+    max-width: none;
+  }
+
+  .weather-main {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .temperature-section {
+    text-align: center;
+  }
+
+  .current-temp {
+    justify-content: center;
+    font-size: 3em;
+  }
+
+  .city-name {
+    font-size: 1.3em;
+  }
+}
+
+/* Add to WeatherCard.css */
+.demo-indicator {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+
+.demo-badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Add to App.css */
+.app-instructions {
+  margin-top: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.app-instructions details {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+}
+
+.app-instructions summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.instructions-content {
+  margin-top: 15px;
+  line-height: 1.6;
+}
